@@ -1,20 +1,31 @@
 # Gridline Creative website
 
-Responsive static site for Gridline Creative, a Bangladesh-based advertising agency. Built with plain HTML, CSS and JavaScript with no build step.
+Responsive static site for Gridline Creative, a Bangladesh-based advertising agency. Plain HTML, CSS and JavaScript, no build step.
 
-Live site: https://samjain211.github.io/gridline-agency-site/
+Live site: https://gridline-creative.pages.dev/ (Cloudflare Pages, deploys from `main`)
+Mirror: https://samjain211.github.io/gridline-agency-site/ (GitHub Pages, deploys from `main`)
+
+## Structure
+
+- `index.html` — the running site. Fully self-contained: inline CSS/JS, portfolio data in the `projects` array in-script.
+- `portfolio.html` — retired old version; now redirects to `/#work`. `styles.css` and `script.js` are kept for history only and are not loaded by the running site.
+- `assets/portfolio/graphic/` — portfolio images; `assets/portfolio/video/` — MP4 clips with `-poster.svg` posters.
+- `404.html`, `robots.txt`, `sitemap.xml` — standard site files.
 
 ## Publishing updates
 
-The public GitHub repository is `Samjain211/gridline-agency-site`. GitHub Pages deploys from the `main` branch and repository root.
+Work on a branch, check the Cloudflare Pages preview deployment, then merge to `main` to publish. Never edit `main` directly for unreviewed changes.
 
-## Portfolio
+## Pending setup
 
-The home page shows compact, horizontally scrolling work previews. The separate `portfolio.html` page shows the full portfolio, with larger hover previews on desktop. Add new image files under `assets/portfolio/graphic/` or `assets/portfolio/web/`, and new MP4 clips under `assets/portfolio/video/`, then add matching gallery cards to both HTML pages. Three video samples are currently included. Marketing strategy case studies can be added later.
+- Custom domain: once purchased, attach it in Cloudflare Pages and replace `gridline-creative.pages.dev` in `index.html` (canonical/OG), `robots.txt`, `sitemap.xml` and `portfolio.html`.
+- Contact form backend: the form currently opens the visitor's email app (mailto). To enable direct sending, create a free Formspree/Web3Forms/Tally form and paste its endpoint into `FORM_ENDPOINT` in `index.html`.
 
 ## Contact
 
-Email: samjain3824@gmail.com  
-WhatsApp: +880 1875-540-3984
+Email: samjain3824@gmail.com
+WhatsApp: +8801875403984
+Facebook: https://www.facebook.com/gridlinebd
+Behance (Sam Jain): https://www.behance.net/sompod21
 
 The transparent, high-resolution logo is `gridline-mark.png`; the original supplied image is retained as `gridline-mark.jpg`.
