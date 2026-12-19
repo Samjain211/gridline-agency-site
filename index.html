@@ -168,10 +168,10 @@ dialog>a{display:inline-flex;margin:0 24px 24px;font-weight:800;color:var(--red)
 #cursorRing.big{width:64px;height:64px;background:rgba(228,0,43,.12)}
 @media(hover:none),(pointer:coarse){#cursorDot,#cursorRing{display:none}}
 /* preloader + red wipe */
-#preloader{position:fixed;inset:0;z-index:80;background:#0a0a0a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;animation:preExit .85s cubic-bezier(.76,0,.24,1) 1.15s forwards;pointer-events:none}
-#preloader .pre-word{display:flex;overflow:hidden;font-size:clamp(40px,8vw,96px);font-weight:850;letter-spacing:.02em;line-height:1}
-#preloader .pre-word span{display:inline-block;transform:translateY(110%);animation:lineUp .8s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(var(--i)*.055s)}
-#preloader .pre-word span:last-child{color:var(--red)}
+#preloader{position:fixed;inset:0;z-index:80;background:#0a0a0a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;animation:preExit .85s cubic-bezier(.76,0,.24,1) 1.55s forwards;pointer-events:none}
+#preloader .pre-word{display:flex;overflow:hidden;font-size:clamp(58px,13.2vw,205px);font-weight:850;letter-spacing:-.015em;line-height:.82;text-transform:uppercase}
+#preloader .pre-word span{display:inline-block;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.4);transform:translateY(62%);opacity:0;animation:giantIntro 1.25s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(var(--i)*.055s)}
+@keyframes giantIntro{0%{transform:translateY(62%);opacity:0;color:transparent;-webkit-text-stroke-color:rgba(255,255,255,.4)}55%{opacity:1}100%{transform:none;opacity:1;color:var(--red);-webkit-text-stroke-color:var(--red)}}
 #preloader .pre-sub{font-size:12px;font-weight:800;letter-spacing:.5em;color:#bbb;opacity:0;animation:fadeIn .6s .55s forwards}
 #preloader .pre-bar{width:min(280px,60vw);height:3px;background:#333;overflow:hidden}
 #preloader .pre-bar i{display:block;height:100%;background:var(--red);transform:scaleX(0);transform-origin:0 50%;animation:barGrow 1s .15s cubic-bezier(.65,0,.35,1) forwards}
@@ -249,17 +249,12 @@ details[open] summary:after{transform:translateY(-50%) rotate(180deg)}
 .filters button{transition:color .3s,border-color .3s}
 #more{transition:background .3s,color .3s,border-color .3s,transform .3s}
 #more:hover{transform:translateY(-2px)}
-/* footer giant wordmark */
-.giant{grid-column:1/-1;overflow:hidden;margin-top:36px;line-height:.82}
-.giant span{display:block;font-size:clamp(58px,13.2vw,205px);font-weight:850;letter-spacing:-.015em;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.4);transform:translateY(62%);opacity:0;transition:transform 1.25s cubic-bezier(.22,1,.36,1),opacity 1s,color .6s}
-.giant.in span{transform:none;opacity:1}
-.giant:hover span{color:var(--red);-webkit-text-stroke-color:var(--red)}
 @media(max-width:900px){.stats{gap:12px}.scroll-cue{display:none}.rule{margin-top:-24px}}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  *,*:before,*:after{animation:none!important;transition:none!important}
  #preloader,.wipe,.hero-wipe,#cursorDot,#cursorRing,.scroll-cue{display:none!important}
- h1 .line>span,.hero-in,.js .rv,.js .card,.giant span{opacity:1!important;transform:none!important}
+ h1 .line>span,.hero-in,.js .rv,.js .card{opacity:1!important;transform:none!important}
  .rule{transform:scaleX(1)}
  .marquee-track{transform:none}
  .overlay{transform:none;position:static}
@@ -302,7 +297,7 @@ details[open] summary:after{transform:translateY(-50%) rotate(180deg)}
 <section id=contact><div><div class="tag dot">05 / Contact</div><h2>Start a project.</h2><p>Prepare your brief here, then send it from your email app — or message us on WhatsApp if that is easier.</p></div>
 <form id=brief><label>Name<input name=Name required autocomplete=name></label><label>Business email<input type=email name=Email required autocomplete=email></label><label>Company<input name=Company></label><label>Service<select name=Service id=service><option>Branding & logo design</option><option>Graphic design</option><option>Website design & development</option><option>UI/UX design</option><option>Social media design & management</option><option>Video & motion design</option><option>AI automation</option><option>Software development</option><option>Free creative review</option><option>Other</option></select></label><label id=budgetLabel>Budget (optional)<select name=Budget id=budget><option value="">Select a range</option><option>Under $150</option><option>$150–$350</option><option>$350–$750</option><option>$750–$1,500</option><option>$1,500+</option><option>Not sure yet</option></select></label><label id=timelineLabel>Timeline<input name=Timeline placeholder="Target date"></label><label class=hp aria-hidden=true>Leave this field empty<input name=Website tabindex=-1 autocomplete=off></label><label class=wide>Project details or brand link<textarea required name=Details rows=3 maxlength=1100></textarea></label><div class="wide contact-actions"><button class=btn>Open email draft <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3H13V13"/></svg></button><div class=actions><a href="mailto:samjain3824@gmail.com">Email Sam <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3H13V13"/></svg></a><a href="https://wa.me/8801875403984?text=Hi%20Gridline%2C%20I%27d%20like%20a%20free%20creative%20review%20for%20my%20business.">WhatsApp <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3H13V13"/></svg></a></div></div><p class="wide form-note" id=formNote hidden></p><div class=wide id=fallback hidden>Or copy your brief and email samjain3824@gmail.com<textarea readonly id=copy rows=6></textarea></div></form></section></main>
 <div class="marquee dark" aria-hidden=true><div class=marquee-track><div class=marquee-group><span>Free creative review</span><i></i><span>Start a project</span><i></i><span>Based in Dhaka</span><i></i><span>Working globally</span><i></i></div><div class=marquee-group><span>Free creative review</span><i></i><span>Start a project</span><i></i><span>Based in Dhaka</span><i></i><span>Working globally</span><i></i></div><div class=marquee-group><span>Free creative review</span><i></i><span>Start a project</span><i></i><span>Based in Dhaka</span><i></i><span>Working globally</span><i></i></div><div class=marquee-group><span>Free creative review</span><i></i><span>Start a project</span><i></i><span>Based in Dhaka</span><i></i><span>Working globally</span><i></i></div></div></div>
-<footer><div class=fcol><a class=fbrand href=#home>Gridline Creative</a><span>© 2026 Gridline Creative, Dhaka</span></div><div class=fcol><a href=#work>Work</a><a href=#services>Services</a><a href=#studio>Studio</a><a href=#faq>FAQ</a></div><div class=fcol><a href="mailto:samjain3824@gmail.com">samjain3824@gmail.com</a><a href="https://www.facebook.com/gridlinebd">Facebook — Gridline <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3H13V13"/></svg></a><a href="https://www.behance.net/sompod21">Behance — more work by Sam Jain <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3H13V13"/></svg></a></div><div class=giant aria-hidden=true><span>Gridline</span></div></footer>
+<footer><div class=fcol><a class=fbrand href=#home>Gridline Creative</a><span>© 2026 Gridline Creative, Dhaka</span></div><div class=fcol><a href=#work>Work</a><a href=#services>Services</a><a href=#studio>Studio</a><a href=#faq>FAQ</a></div><div class=fcol><a href="mailto:samjain3824@gmail.com">samjain3824@gmail.com</a><a href="https://www.facebook.com/gridlinebd">Facebook — Gridline <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3H13V13"/></svg></a><a href="https://www.behance.net/sompod21">Behance — more work by Sam Jain <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3H13V13"/></svg></a></div></footer>
 <dialog id=viewer aria-labelledby=titleText><div class=row><h3 id=titleText></h3><button aria-label=Close onclick="viewer.close()">×</button></div><div id=detail></div><a href=#contact onclick="viewer.close()">Discuss a similar project <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3H13V13"/></svg></a></dialog>
 <script>
 const projects=[
@@ -522,7 +517,7 @@ document.querySelectorAll('section:not(.hero) h2').forEach(h=>{
 const io=('IntersectionObserver' in window&&!reduced)?new IntersectionObserver(es=>{
   for(const e of es) if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
 },{threshold:.12,rootMargin:'0px 0px -7% 0px'}):null;
-document.querySelectorAll('.rv,.rule,.giant').forEach(el=>io?io.observe(el):el.classList.add('in'));
+document.querySelectorAll('.rv,.rule').forEach(el=>io?io.observe(el):el.classList.add('in'));
 /* section colour state */
 if('IntersectionObserver' in window){
   const so=new IntersectionObserver(es=>{for(const e of es)e.target.classList.toggle('inview',e.isIntersecting)},{threshold:.25});
