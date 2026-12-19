@@ -14,7 +14,8 @@
 <meta name=twitter:title content="Gridline Creative — Brand identity, campaigns & motion">
 <meta name=twitter:description content="Branding, design, websites, social media, video and AI automation. Get a free creative review.">
 <meta name=twitter:image content="https://gridline-creative.pages.dev/gridline-mark.jpg">
-<style>
+<script>document.documentElement.classList.add('js')</script>
+<style><!--GRIDLINE-V2-ANIMATED-->
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:#fff;color:#0a0a0a;font:17px/1.55 "Helvetica Neue",Arial,sans-serif;--red:#e4002b;--mut:#5c5c5c;--hair:rgba(0,0,0,.14);--pad:max(clamp(20px,4vw,56px),calc((100vw - 1440px)/2));overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -157,12 +158,120 @@ dialog>a{display:inline-flex;margin:0 24px 24px;font-weight:800;color:var(--red)
  details[open] summary .from{display:block;opacity:1}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ===== v2 animation system (original code, transform/opacity only) ===== */
+::selection{background:var(--red);color:#fff}
+#progress{position:fixed;inset:0 auto auto 0;height:4px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:0 50%;z-index:60;will-change:transform}
+#cursorDot,#cursorRing{position:fixed;top:0;left:0;pointer-events:none;z-index:70;border-radius:50%;opacity:0}
+#cursorDot{width:8px;height:8px;background:var(--red)}
+#cursorRing{width:38px;height:38px;border:2px solid var(--red);transition:width .25s,height .25s,opacity .3s,background .25s}
+#cursorRing.big{width:64px;height:64px;background:rgba(228,0,43,.12)}
+@media(hover:none),(pointer:coarse){#cursorDot,#cursorRing{display:none}}
+/* preloader + red wipe */
+#preloader{position:fixed;inset:0;z-index:80;background:#0a0a0a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;animation:preExit .85s cubic-bezier(.76,0,.24,1) 1.15s forwards;pointer-events:none}
+#preloader .pre-word{display:flex;overflow:hidden;font-size:clamp(40px,8vw,96px);font-weight:850;letter-spacing:.02em;line-height:1}
+#preloader .pre-word span{display:inline-block;transform:translateY(110%);animation:lineUp .8s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(var(--i)*.055s)}
+#preloader .pre-word span:last-child{color:var(--red)}
+#preloader .pre-sub{font-size:12px;font-weight:800;letter-spacing:.5em;color:#bbb;opacity:0;animation:fadeIn .6s .55s forwards}
+#preloader .pre-bar{width:min(280px,60vw);height:3px;background:#333;overflow:hidden}
+#preloader .pre-bar i{display:block;height:100%;background:var(--red);transform:scaleX(0);transform-origin:0 50%;animation:barGrow 1s .15s cubic-bezier(.65,0,.35,1) forwards}
+.wipe{position:fixed;inset:0;z-index:79;background:var(--red);transform:translateY(0);animation:preExit .85s cubic-bezier(.76,0,.24,1) 1.32s forwards;pointer-events:none}
+@keyframes preExit{to{transform:translateY(-101%);visibility:hidden}}
+@keyframes lineUp{to{transform:translateY(0)}}
+@keyframes fadeIn{to{opacity:1}}
+@keyframes barGrow{to{transform:scaleX(1)}}
+/* header transform on scroll */
+header{transition:height .45s cubic-bezier(.22,1,.36,1),background .45s,color .45s}
+header.scrolled{height:52px;background:#0a0a0a;color:#fff}
+header.scrolled .btn{background:var(--red);color:#fff}
+header.scrolled #menu{color:#fff}
+nav a{position:relative}
+nav a:after{content:'';position:absolute;left:0;bottom:2px;height:3px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:100% 50%;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+nav a:hover:after,nav a.active:after{transform:scaleX(1);transform-origin:0 50%}
+@media(max-width:900px){nav{top:100%}header.scrolled nav{background:#0a0a0a;color:#fff}}
+/* hero reveal */
+.hero{overflow:clip}
+h1 .line{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+h1 .line>span{display:block;transform:translateY(112%);animation:lineUp 1s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(1.35s + var(--i)*.13s)}
+.hero-in{opacity:0;transform:translateY(28px);animation:heroIn .9s cubic-bezier(.22,1,.36,1) forwards;animation-delay:var(--d,1.8s)}
+@keyframes heroIn{to{opacity:1;transform:none}}
+.media-wrap{position:relative;overflow:hidden;transform:translateY(var(--hy,0px));will-change:transform}
+.hero-wipe{position:absolute;inset:0;background:var(--red);z-index:3;transform-origin:100% 50%;animation:wipeOut .9s cubic-bezier(.76,0,.24,1) 1.55s forwards;pointer-events:none}
+@keyframes wipeOut{to{transform:scaleX(0)}}
+.frame img,.frame video{animation:heroImg 1.8s cubic-bezier(.22,1,.36,1) 1.45s backwards}
+@keyframes heroImg{from{transform:scale(1.28)}to{transform:scale(1)}}
+.scroll-cue{display:flex;align-items:center;gap:12px;margin-top:34px;font-size:11px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+.scroll-cue i{display:block;width:52px;height:2px;background:#0a0a0a;position:relative;overflow:hidden}
+.scroll-cue i:after{content:'';position:absolute;inset:0;background:var(--red);transform:translateX(-100%);animation:cue 1.8s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes cue{50%{transform:none}100%{transform:translateX(100%)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:42px;border-top:3px solid #0a0a0a;padding-top:20px;max-width:560px}
+.stats b{display:block;font-size:clamp(34px,3.4vw,50px);line-height:1;font-weight:850;color:var(--red);font-variant-numeric:tabular-nums}
+.stats span{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+/* marquee */
+.marquee{overflow:hidden;background:var(--red);color:#fff;border-block:3px solid #0a0a0a;padding:16px 0}
+.marquee.dark{background:#0a0a0a}
+.marquee-track{display:flex;width:max-content;animation:marquee 30s linear infinite;will-change:transform}
+.marquee.dark .marquee-track{animation-direction:reverse}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-group{display:flex;align-items:center;gap:34px;padding-right:34px;font-size:clamp(20px,2.6vw,32px);font-weight:850;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap}
+.marquee-group i{width:11px;height:11px;background:#fff;flex:none}
+.marquee.dark .marquee-group i{background:var(--red)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+/* scroll reveals */
+.js .rv{opacity:0;transform:translateY(38px);transition:opacity .95s cubic-bezier(.22,1,.36,1),transform .95s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0s);will-change:opacity,transform}
+.js .rv-left{transform:translateX(-58px)}
+.js .rv-scale{transform:scale(.955)}
+.js .rv.in{opacity:1;transform:none}
+.rule{display:block;width:min(190px,42%);height:4px;background:var(--red);margin:-30px 0 38px;transform:scaleX(0);transform-origin:0 50%;transition:transform 1.15s cubic-bezier(.76,0,.24,1) .15s}
+.rule.in{transform:scaleX(1)}
+#studio .rule,#contact .rule{margin-top:0}
+section{transition:background-color .9s ease}
+#faq.inview{background:#ececea}
+/* work grid */
+.js .card{opacity:0;transform:translateY(52px) scale(.985);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0s)}
+.js .card.in{opacity:1;transform:none}
+.card .art img,.card .art video{height:116%;top:-8%;transform:translateY(var(--py,0px)) scale(var(--s,1));transition:transform .7s cubic-bezier(.22,1,.36,1);will-change:transform}
+.card:hover .art img,.card:hover .art video,.card:focus-visible .art img{--s:1.07}
+.overlay{position:absolute;left:0;right:0;bottom:0;z-index:3;background:var(--red);color:#fff;font-size:14px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;padding:14px 18px;transform:translateY(102%);transition:transform .5s cubic-bezier(.76,0,.24,1)}
+.card:hover .overlay,.card:focus-visible .overlay{transform:none}
+.card .row .arrow{transition:transform .35s}
+.card:hover .row .arrow{transform:translate(4px,-4px)}
+/* accordion + buttons */
+.acc-body{overflow:hidden}
+summary:after{transition:transform .45s cubic-bezier(.22,1,.36,1),background .3s,color .3s}
+summary:hover:after{background:var(--red);border-color:var(--red);color:#fff}
+details[open] summary:after{transform:translateY(-50%) rotate(180deg)}
+.btn{transition:background .25s,color .25s,box-shadow .35s,transform .22s cubic-bezier(.22,1,.36,1);will-change:transform}
+.btn:hover{box-shadow:8px 8px 0 rgba(228,0,43,.9)}
+#review .btn:hover,header .btn:hover{box-shadow:6px 6px 0 rgba(0,0,0,.85)}
+.btn .arrow{transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.btn:hover .arrow{transform:translate(3px,-3px)}
+.filters button{transition:color .3s,border-color .3s}
+#more{transition:background .3s,color .3s,border-color .3s,transform .3s}
+#more:hover{transform:translateY(-2px)}
+/* footer giant wordmark */
+.giant{grid-column:1/-1;overflow:hidden;margin-top:36px;line-height:.82}
+.giant span{display:block;font-size:clamp(58px,13.2vw,205px);font-weight:850;letter-spacing:-.015em;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.4);transform:translateY(62%);opacity:0;transition:transform 1.25s cubic-bezier(.22,1,.36,1),opacity 1s,color .6s}
+.giant.in span{transform:none;opacity:1}
+.giant:hover span{color:var(--red);-webkit-text-stroke-color:var(--red)}
+@media(max-width:900px){.stats{gap:12px}.scroll-cue{display:none}.rule{margin-top:-24px}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*:before,*:after{animation:none!important;transition:none!important}
+ #preloader,.wipe,.hero-wipe,#cursorDot,#cursorRing,.scroll-cue{display:none!important}
+ h1 .line>span,.hero-in,.js .rv,.js .card,.giant span{opacity:1!important;transform:none!important}
+ .rule{transform:scaleX(1)}
+ .marquee-track{transform:none}
+ .overlay{transform:none;position:static}
+}
+
 </style>
-<body id=home><header><a class=brand href=#home><img src="gridline-mark.png" width=31 alt=""><span>GRIDLINE<small>CREATIVE</small></span></a><nav id=nav><a href=#work>Work</a><a href=#services>Services</a><a href=#studio>Studio</a><a href=#process>Process</a><a href=#faq>FAQ</a><a href=#review>Free review</a></nav><a class=btn href=#contact>Start a project <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3H13V13"/></svg></a><button id=menu aria-controls=nav aria-expanded=false>Menu</button></header>
-<main><section class=hero><div><div class="tag dot">Independent creative studio · Dhaka</div>
-<h1>We make brands impossible to ignore<em>.</em></h1>
-<p>We design brand identities, campaigns, websites and films for businesses in Bangladesh and around the world.</p><div class=actions><a class=btn href=#work>Explore work <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2V14M3 9L8 14 13 9"/></svg></a><a class="btn ghost" href=#contact id=heroReview>Get a free creative review <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3H13V13"/></svg></a></div></div>
-<div><div id=reel class=frame><img class=on src="assets/portfolio/graphic/grillers-burger-campaign.png" alt="Grillers burger campaign with a close-up product photograph" width=1000 height=1000 fetchpriority=high></div><div class=controls><span id=caption></span><button id=prev aria-label=Previous><svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8H2M7 3L2 8 7 13"/></svg></button><button id=pause aria-label=Pause>Ⅱ</button><button id=next aria-label=Next><svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8H14M9 3L14 8 9 13"/></svg></button></div></div></section>
+<body id=home><div id=progress aria-hidden=true></div><div id=cursorDot aria-hidden=true></div><div id=cursorRing aria-hidden=true></div><div id=preloader aria-hidden=true><div class=pre-word><span style="--i:0">G</span><span style="--i:1">R</span><span style="--i:2">I</span><span style="--i:3">D</span><span style="--i:4">L</span><span style="--i:5">I</span><span style="--i:6">N</span><span style="--i:7">E</span></div><div class=pre-sub>CREATIVE · DHAKA</div><div class=pre-bar><i></i></div></div><div class=wipe aria-hidden=true></div><header><a class=brand href=#home><img src="gridline-mark.png" width=31 alt=""><span>GRIDLINE<small>CREATIVE</small></span></a><nav id=nav><a href=#work>Work</a><a href=#services>Services</a><a href=#studio>Studio</a><a href=#process>Process</a><a href=#faq>FAQ</a><a href=#review>Free review</a></nav><a class=btn href=#contact>Start a project <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3H13V13"/></svg></a><button id=menu aria-controls=nav aria-expanded=false>Menu</button></header>
+<main><section class=hero><div><div class="tag dot hero-in" style="--d:1.25s">Independent creative studio · Dhaka</div>
+<h1 aria-label="We make brands impossible to ignore."><span class=line aria-hidden=true><span style="--i:0">We make</span></span><span class=line aria-hidden=true><span style="--i:1">brands</span></span><span class=line aria-hidden=true><span style="--i:2">impossible</span></span><span class=line aria-hidden=true><span style="--i:3">to ignore<em>.</em></span></span></h1>
+<p class=hero-in style="--d:1.95s">We design brand identities, campaigns, websites and films for businesses in Bangladesh and around the world.</p><div class="actions hero-in" style="--d:2.08s"><a class=btn href=#work>Explore work <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2V14M3 9L8 14 13 9"/></svg></a><a class="btn ghost" href=#contact id=heroReview>Get a free creative review <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3H13V13"/></svg></a></div><div class="stats hero-in" style="--d:2.2s"><div><b data-count=21>0</b><span>Projects in portfolio</span></div><div><b data-count=8>0</b><span>Services, clear prices</span></div><div><b data-count=3>0</b><span>Free review suggestions</span></div></div><div class="scroll-cue hero-in" style="--d:2.35s" aria-hidden=true>Scroll<i></i>Selected work</div></div>
+<div><div class=media-wrap><div id=reel class=frame><img class=on src="assets/portfolio/graphic/grillers-burger-campaign.png" alt="Grillers burger campaign with a close-up product photograph" width=1000 height=1000 fetchpriority=high></div><span class=hero-wipe aria-hidden=true></span></div><div class=controls><span id=caption></span><button id=prev aria-label=Previous><svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8H2M7 3L2 8 7 13"/></svg></button><button id=pause aria-label=Pause>Ⅱ</button><button id=next aria-label=Next><svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8H14M9 3L14 8 9 13"/></svg></button></div></div></section>
+<div class=marquee aria-hidden=true><div class=marquee-track><div class=marquee-group><span>Branding</span><i></i><span>Graphic design</span><i></i><span>Websites</span><i></i><span>UI/UX</span><i></i><span>Social media</span><i></i><span>Video & motion</span><i></i><span>AI automation</span><i></i><span>Software</span><i></i></div><div class=marquee-group><span>Branding</span><i></i><span>Graphic design</span><i></i><span>Websites</span><i></i><span>UI/UX</span><i></i><span>Social media</span><i></i><span>Video & motion</span><i></i><span>AI automation</span><i></i><span>Software</span><i></i></div></div></div>
 <section class=paper id=work><div class=tag>01 / Portfolio</div><div class=sec-head><h2>Selected work.</h2><p class=sec-intro>21 projects across campaigns, identity, packaging and motion. Agency work is labelled as such.</p></div><div class=filters id=filters></div><div id=gallery class=grid></div><button id=more>Show all 21 projects <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2V14M3 9L8 14 13 9"/></svg></button></section>
 <section id=services><div class="tag dot">02 / Services</div><h2>What we do.</h2><div class=split><div class=acc>
 <details open><summary>Branding & logo design<span class=from>From $150</span></summary><p>From a first logo to a complete visual identity, including packaging, brand guidelines and print collateral.</p><p class=price>From $150</p></details>
@@ -192,7 +301,8 @@ dialog>a{display:inline-flex;margin:0 24px 24px;font-weight:800;color:var(--red)
 <section id=review><div class=review-card><div><div class=tag>Free creative review</div><h2>Get a fresh perspective.</h2><p>Share your website or social page and we’ll suggest three specific ways to improve your brand visuals.</p></div><a class=btn id=request href=#contact>Request a free review <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3H13V13"/></svg></a></div></section>
 <section id=contact><div><div class="tag dot">05 / Contact</div><h2>Start a project.</h2><p>Prepare your brief here, then send it from your email app — or message us on WhatsApp if that is easier.</p></div>
 <form id=brief><label>Name<input name=Name required autocomplete=name></label><label>Business email<input type=email name=Email required autocomplete=email></label><label>Company<input name=Company></label><label>Service<select name=Service id=service><option>Branding & logo design</option><option>Graphic design</option><option>Website design & development</option><option>UI/UX design</option><option>Social media design & management</option><option>Video & motion design</option><option>AI automation</option><option>Software development</option><option>Free creative review</option><option>Other</option></select></label><label id=budgetLabel>Budget (optional)<select name=Budget id=budget><option value="">Select a range</option><option>Under $150</option><option>$150–$350</option><option>$350–$750</option><option>$750–$1,500</option><option>$1,500+</option><option>Not sure yet</option></select></label><label id=timelineLabel>Timeline<input name=Timeline placeholder="Target date"></label><label class=hp aria-hidden=true>Leave this field empty<input name=Website tabindex=-1 autocomplete=off></label><label class=wide>Project details or brand link<textarea required name=Details rows=3 maxlength=1100></textarea></label><div class="wide contact-actions"><button class=btn>Open email draft <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3H13V13"/></svg></button><div class=actions><a href="mailto:samjain3824@gmail.com">Email Sam <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3H13V13"/></svg></a><a href="https://wa.me/8801875403984?text=Hi%20Gridline%2C%20I%27d%20like%20a%20free%20creative%20review%20for%20my%20business.">WhatsApp <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3H13V13"/></svg></a></div></div><p class="wide form-note" id=formNote hidden></p><div class=wide id=fallback hidden>Or copy your brief and email samjain3824@gmail.com<textarea readonly id=copy rows=6></textarea></div></form></section></main>
-<footer><div class=fcol><a class=fbrand href=#home>Gridline Creative</a><span>© 2026 Gridline Creative, Dhaka</span></div><div class=fcol><a href=#work>Work</a><a href=#services>Services</a><a href=#studio>Studio</a><a href=#faq>FAQ</a></div><div class=fcol><a href="mailto:samjain3824@gmail.com">samjain3824@gmail.com</a><a href="https://www.facebook.com/gridlinebd">Facebook — Gridline <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3H13V13"/></svg></a><a href="https://www.behance.net/sompod21">Behance — more work by Sam Jain <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3H13V13"/></svg></a></div></footer>
+<div class="marquee dark" aria-hidden=true><div class=marquee-track><div class=marquee-group><span>Free creative review</span><i></i><span>Start a project</span><i></i><span>Based in Dhaka</span><i></i><span>Working globally</span><i></i></div><div class=marquee-group><span>Free creative review</span><i></i><span>Start a project</span><i></i><span>Based in Dhaka</span><i></i><span>Working globally</span><i></i></div><div class=marquee-group><span>Free creative review</span><i></i><span>Start a project</span><i></i><span>Based in Dhaka</span><i></i><span>Working globally</span><i></i></div><div class=marquee-group><span>Free creative review</span><i></i><span>Start a project</span><i></i><span>Based in Dhaka</span><i></i><span>Working globally</span><i></i></div></div></div>
+<footer><div class=fcol><a class=fbrand href=#home>Gridline Creative</a><span>© 2026 Gridline Creative, Dhaka</span></div><div class=fcol><a href=#work>Work</a><a href=#services>Services</a><a href=#studio>Studio</a><a href=#faq>FAQ</a></div><div class=fcol><a href="mailto:samjain3824@gmail.com">samjain3824@gmail.com</a><a href="https://www.facebook.com/gridlinebd">Facebook — Gridline <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3H13V13"/></svg></a><a href="https://www.behance.net/sompod21">Behance — more work by Sam Jain <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3H13V13"/></svg></a></div><div class=giant aria-hidden=true><span>Gridline</span></div></footer>
 <dialog id=viewer aria-labelledby=titleText><div class=row><h3 id=titleText></h3><button aria-label=Close onclick="viewer.close()">×</button></div><div id=detail></div><a href=#contact onclick="viewer.close()">Discuss a similar project <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3H13V13"/></svg></a></dialog>
 <script>
 const projects=[
@@ -364,7 +474,7 @@ function render(cat='All',all=false){
  for(const btn of filters.children)btn.setAttribute('aria-pressed',btn.textContent===cat);
  for(const i of order.filter(i=>cat==='All'||projects[i][2]===cat).slice(0,more.hidden?21:6)){
  const b=document.createElement('button'),el=media(i);
- b.className='card';b.innerHTML='<span class="art"></span><span class="row">'+projects[i][1]+'<span><svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3H13V13"/></svg></span></span><small>'+projects[i][2]+(agencyWork.has(i)?' / Agency work':'')+(notes[i]?' / Case study':i>=18?' / Play film':'')+'</small>';
+ b.className='card';b.innerHTML='<span class="art"><span class="overlay">View project</span></span><span class="row">'+projects[i][1]+'<span><svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3H13V13"/></svg></span></span><small>'+projects[i][2]+(agencyWork.has(i)?' / Agency work':'')+(notes[i]?' / Case study':i>=18?' / Play film':'')+'</small>';
  b.firstChild.append(el);if(i>=18){const pl=document.createElement('span');pl.className='play';pl.setAttribute('aria-hidden','true');pl.textContent='▶';b.firstChild.append(pl)}b.onclick=()=>openWork(i);gallery.append(b);
  if(i>=18){b.onmouseenter=()=>{if(!reduce.matches)el.play().catch(()=>{})};b.onmouseleave=()=>el.pause()}
  }
@@ -392,4 +502,110 @@ brief.onsubmit=async e=>{e.preventDefault();if(brief.Website.value)return;
  copy.value=Array.from(data,([k,v])=>k+': '+v).join('\n');
  if(FORM_ENDPOINT){try{const r=await fetch(FORM_ENDPOINT,{method:'POST',body:data,headers:{Accept:'application/json'}});if(!r.ok)throw 0;formNote.textContent='Thank you — your brief has been sent. We will reply to your email.';formNote.hidden=false;brief.reset();syncForm();return}catch{formNote.textContent='Direct sending failed, so we opened your email app instead.';formNote.hidden=false}}
  fallback.hidden=false;location.href='mailto:samjain3824@gmail.com?subject='+encodeURIComponent(service.value+' enquiry')+'&body='+encodeURIComponent(copy.value)}
+
+/* ===== v2 animation engine: IO reveals, counters, parallax, magnetic, cursor ===== */
+(function(){
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+/* tag reveal targets with per-parent stagger */
+const seen=new Map();
+document.querySelectorAll('section:not(.hero) .tag,section:not(.hero) h2,.sec-intro,.filters,details,.rail,#process li,.proof li,.review-card>div,.review-card .btn,#contact>div,#brief label,.contact-actions,footer .fcol').forEach(el=>{
+  el.classList.add('rv'); if(el.tagName==='H2')el.classList.add('rv-left'); if(el.classList.contains('rail'))el.classList.add('rv-scale');
+  const n=seen.get(el.parentElement)||0; seen.set(el.parentElement,n+1);
+  el.style.setProperty('--d',Math.min(n,6)*0.09+'s');
+});
+/* growing rule lines under big headings */
+document.querySelectorAll('section:not(.hero) h2').forEach(h=>{
+  const r=document.createElement('span'); r.className='rule'; r.setAttribute('aria-hidden','true');
+  (h.closest('.sec-head')||h).after(r); if(h.closest('.sec-head'))r.style.marginTop='22px';
+});
+const io=('IntersectionObserver' in window&&!reduced)?new IntersectionObserver(es=>{
+  for(const e of es) if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+},{threshold:.12,rootMargin:'0px 0px -7% 0px'}):null;
+document.querySelectorAll('.rv,.rule,.giant').forEach(el=>io?io.observe(el):el.classList.add('in'));
+/* section colour state */
+if('IntersectionObserver' in window){
+  const so=new IntersectionObserver(es=>{for(const e of es)e.target.classList.toggle('inview',e.isIntersecting)},{threshold:.25});
+  document.querySelectorAll('section').forEach(el=>so.observe(el));
+}
+/* counters */
+document.querySelectorAll('[data-count]').forEach(el=>{
+  const end=+el.dataset.count;
+  if(reduced||!('IntersectionObserver' in window)){el.textContent=end;return}
+  const co=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){co.disconnect();
+    const t0=performance.now(),dur=1500;
+    (function tick(t){const p=Math.min((t-t0)/dur,1),ease=1-Math.pow(1-p,3);
+      el.textContent=Math.round(end*ease); if(p<1)requestAnimationFrame(tick)})(t0);
+  }},{threshold:.5}); co.observe(el);
+});
+/* work cards: staggered entrance, incl. filter re-renders */
+function tagCards(){
+  [...gallery.children].forEach((c,i)=>{
+    if(c.dataset.tagged)return; c.dataset.tagged=1;
+    c.style.setProperty('--d',(i%6)*0.09+'s');
+    if(io)io.observe(c); else c.classList.add('in');
+  });
+}
+tagCards();
+new MutationObserver(tagCards).observe(gallery,{childList:true});
+/* header shrink + progress + parallax, one rAF-throttled scroll handler */
+const header=document.querySelector('header'),bar=document.getElementById('progress'),
+      wrap=document.querySelector('.media-wrap'); let ticking=false;
+function onScroll(){
+  const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+  header.classList.toggle('scrolled',y>40);
+  bar.style.transform='scaleX('+(h>0?Math.min(y/h,1):0)+')';
+  if(!reduced){
+    if(wrap&&y<innerHeight)wrap.style.setProperty('--hy',Math.min(y*.055,42)+'px');
+    document.querySelectorAll('.card.in .art img,.card.in .art video').forEach(m=>{
+      const r=m.parentElement.getBoundingClientRect();
+      if(r.bottom<0||r.top>innerHeight)return;
+      const off=(r.top+r.height/2-innerHeight/2)/innerHeight;
+      m.style.setProperty('--py',Math.max(-20,Math.min(20,-off*36))+'px');
+    });
+  }
+  ticking=false;
+}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+addEventListener('resize',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+onScroll();
+/* smooth accordion height (native details kept as fallback) */
+if(!reduced)document.querySelectorAll('details').forEach(d=>{
+  const body=document.createElement('div'); body.className='acc-body';
+  [...d.children].slice(1).forEach(n=>body.append(n)); d.append(body);
+  const sum=d.querySelector('summary'); let busy=false;
+  sum.addEventListener('click',e=>{
+    e.preventDefault(); if(busy)return; busy=true;
+    const done=()=>{body.style.height='';busy=false};
+    if(d.open){
+      body.style.height=body.scrollHeight+'px';
+      body.animate([{height:body.scrollHeight+'px'},{height:'0px'}],{duration:420,easing:'cubic-bezier(.76,0,.24,1)'})
+        .onfinish=()=>{d.open=false;done()};
+    }else{
+      d.open=true;
+      body.animate([{height:'0px'},{height:body.scrollHeight+'px'}],{duration:520,easing:'cubic-bezier(.22,1,.36,1)'})
+        .onfinish=done;
+    }
+  });
+});
+/* magnetic CTAs + cursor accent, desktop pointers only */
+if(fine&&!reduced){
+  document.querySelectorAll('.btn').forEach(b=>{
+    b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();
+      b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18)+'px,'+((e.clientY-r.top-r.height/2)*.28)+'px)'});
+    b.addEventListener('mouseleave',()=>{b.style.transform=''});
+  });
+  const dot=document.getElementById('cursorDot'),ring=document.getElementById('cursorRing');
+  let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my,shown=false;
+  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;
+    if(!shown){shown=true;dot.style.opacity=ring.style.opacity=1}
+    dot.style.transform='translate('+(mx-4)+'px,'+(my-4)+'px)';
+    ring.classList.toggle('big',!!e.target.closest('a,button,summary,select,input,textarea'));
+  },{passive:true});
+  (function loop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;
+    const s=ring.classList.contains('big')?32:19;
+    ring.style.transform='translate('+(rx-s)+'px,'+(ry-s)+'px)';
+    requestAnimationFrame(loop)})();
+}
+})();
 </script></body></html>
