@@ -93,12 +93,12 @@ header.scrolled .brand small{color:var(--brand)}
 header.scrolled nav a:hover{color:var(--brand)}
 #services p{color:#cfcfcf}
 .split{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:clamp(40px,5vw,72px);align-items:start}
-.rail{background:var(--brand);color:#0a0a0a;padding:32px;position:sticky;top:96px}
+.rail{background:#fff;color:#0a0a0a;padding:32px;position:sticky;top:96px}
 .rail h3{margin-bottom:10px;text-transform:uppercase}
 .rail p{color:#0a0a0a}
 #services .rail p,.paper .rail p{color:#0a0a0a}
-.rail .btn{margin-top:20px;min-height:46px;padding:10px 22px;font-size:15px;background:#0a0a0a;color:#fff;border:none}
-.rail .btn:hover{background:#fff;color:#0a0a0a}
+.rail .btn{margin-top:20px;min-height:46px;padding:10px 22px;font-size:15px;background:#0a0a0a;color:#fff;border:none;transition:background .35s,color .35s,transform .35s}
+.rail .btn:hover{background:#c6f542;color:#0a0a0a;transform:translateY(-2px)}
 details{border-top:1px solid rgba(255,255,255,.25);padding:2px 0}
 .paper details{border-top-color:var(--hair)}
 .acc details:last-of-type{border-bottom:1px solid rgba(255,255,255,.25)}
@@ -296,7 +296,7 @@ dialog{background:#0a0a0a;color:#fff}
 dialog .row{border-bottom-color:rgba(255,255,255,.25)}
 .scroll-cue i{background:#fff}
 .stats{border-top-color:#fff}
-.rail .btn:hover{background:#fff;color:#0a0a0a}
+.rail .btn:hover{background:#c6f542;color:#0a0a0a;transform:translateY(-2px)}
 #review .tag,#review p{color:#0a0a0a}
 @media(max-width:900px){nav{background:#0a0a0a;color:#fff;border-bottom-color:#fff}}
 /* fix1: sliced PERSPECTIVE strip was rule overlapping review heading */
@@ -311,8 +311,8 @@ dialog .row{border-bottom-color:rgba(255,255,255,.25)}
 #contact{padding-bottom:56px}
 footer{padding-top:56px}
 /* fix4: no white text on lime fills (rail ghost button was white-on-lime) */
-.rail .btn,.rail .btn.ghost{background:transparent;color:#0a0a0a;border:none;padding:6px 0;min-height:0;font-weight:800;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
-.rail .btn:hover,.rail .btn.ghost:hover{background:#0a0a0a;color:#c6f542}
+
+
 #review .btn{background:#0a0a0a;color:#fff}
 #review .btn:hover{background:#fff;color:#0a0a0a}
 </style>
@@ -332,7 +332,7 @@ footer{padding-top:56px}
 <details><summary>Video & motion design<span class=from>From $100 / video</span></summary><p>Short-form edits, brand films and documentary storytelling, including titles, sound and captions.</p><p class=price>From $100 / video</p></details>
 <details><summary>AI automation<span class=from>From $250</span></summary><p>Practical automations for enquiries, content and repetitive business tasks, set up around how you already work.</p><p class=price>From $250</p></details>
 <details><summary>Software development<span class=from>Custom quote</span></summary><p>Custom tools and software scoped to your workflow. Tell us the problem and we will quote the build.</p><p class=price>Custom quote</p></details>
-<p style="margin-top:24px">Starting prices are minimums for small, well-defined scopes. Your final quote depends on scope, assets and deadline — agreed before work begins.</p></div><aside class=rail><h3>Not sure what you need?</h3><p>Start with a free creative review — three specific suggestions for your brand visuals, no commitment.</p><a class="btn ghost" href=#review>Get a free review ↗</a></aside></div></section>
+<p style="margin-top:24px">Starting prices are minimums for small, well-defined scopes. Your final quote depends on scope, assets and deadline — agreed before work begins.</p></div><aside class="rail rv"><h3>Not sure what you need?</h3><p>Start with a free creative review — three specific suggestions for your brand visuals, no commitment.</p><a class="btn ghost" href=#review>Get a free review ↗</a></aside></div></section>
 <section id=studio><div><div class="tag dot">03 / Studio</div><h2>Based in Dhaka.<br>Working globally.</h2><p>Led by Creative Director Sam Jain, Gridline brings graphic design and film editing together. We follow a brand from its first sketch to the packaging, ads and videos people see every day.</p>
 <ul class=proof>
 <li>Design work on Behance since 2015 — <a href="https://www.behance.net/sompod21">see more work by Sam Jain</a>.</li>
@@ -347,7 +347,7 @@ footer{padding-top:56px}
 <details><summary>What should I send?</summary><p>Start with a goal, a link to your brand and a target date. If you have examples or brand guidelines, include a link to those too.</p></details>
 <details><summary>How do payment and revisions work?</summary><p>Payment terms, the number of revision rounds and what is included are agreed in writing before work begins, so there are no surprises later.</p></details>
 <details><summary>Who owns the final files?</summary><p>Final deliverables and file formats are agreed in the project scope before work begins.</p></details>
-<details><summary>How long will it take?</summary><p>Timelines depend on scope. Share your target date in the brief and we will confirm what is realistic before you commit.</p></details></div><aside class=rail><h3>Still deciding?</h3><p>Share your website or social page and we will suggest three specific ways to improve your brand visuals — free.</p><a class=btn href=#review>Request a free review ↗</a></aside></div></section>
+<details><summary>How long will it take?</summary><p>Timelines depend on scope. Share your target date in the brief and we will confirm what is realistic before you commit.</p></details></div><aside class="rail rv"><h3>Still deciding?</h3><p>Share your website or social page and we will suggest three specific ways to improve your brand visuals — free.</p><a class=btn href=#review>Request a free review ↗</a></aside></div></section>
 <section id=review><div class=review-card><div><div class=tag>Free creative review</div><h2>Get a fresh perspective.</h2><p>Share your website or social page and we’ll suggest three specific ways to improve your brand visuals.</p></div><a class=btn id=request href=#contact>Request a free review <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3H13V13"/></svg></a></div></section>
 <section id=contact><div><div class="tag dot">05 / Contact</div><h2>Start a project.</h2><p>Prepare your brief here, then send it from your email app — or message us on WhatsApp if that is easier.</p></div>
 <form id=brief><label>Name<input name=Name required autocomplete=name></label><label>Business email<input type=email name=Email required autocomplete=email></label><label>Company<input name=Company></label><label>Service<select name=Service id=service><option>Branding & logo design</option><option>Graphic design</option><option>Website design & development</option><option>UI/UX design</option><option>Social media design & management</option><option>Video & motion design</option><option>AI automation</option><option>Software development</option><option>Free creative review</option><option>Other</option></select></label><label id=budgetLabel>Budget (optional)<select name=Budget id=budget><option value="">Select a range</option><option>Under $150</option><option>$150–$350</option><option>$350–$750</option><option>$750–$1,500</option><option>$1,500+</option><option>Not sure yet</option></select></label><label id=timelineLabel>Timeline<input name=Timeline placeholder="Target date"></label><label class=hp aria-hidden=true>Leave this field empty<input name=Website tabindex=-1 autocomplete=off></label><label class=wide>Project details or brand link<textarea required name=Details rows=3 maxlength=1100></textarea></label><div class="wide contact-actions"><button class=btn>Open email draft <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3H13V13"/></svg></button><div class=actions><a href="mailto:samjain3824@gmail.com">Email Sam <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3H13V13"/></svg></a><a href="https://wa.me/8801875403984?text=Hi%20Gridline%2C%20I%27d%20like%20a%20free%20creative%20review%20for%20my%20business.">WhatsApp <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3H13V13"/></svg></a></div></div><p class="wide form-note" id=formNote hidden></p><div class=wide id=fallback hidden>Or copy your brief and email samjain3824@gmail.com<textarea readonly id=copy rows=6></textarea></div></form></section></main>
