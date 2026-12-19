@@ -268,6 +268,48 @@ details[open] summary:after{transform:translateY(-50%) rotate(180deg)}
  .overlay{transform:none;position:static}
 }
 
+
+/* ===== v7 black theme (Sagar: keep black background) ===== */
+body{background:#0a0a0a;color:#fff;--brand-ink:#c6f542;--mut:#aaa;--hair:rgba(255,255,255,.18)}
+header{background:#0a0a0a;color:#fff;border-bottom-color:#fff}
+header .btn{background:var(--brand);color:#0a0a0a}
+header .btn:hover{background:#fff;color:#0a0a0a}
+.hero{border-bottom-color:rgba(255,255,255,.25)}
+p,.proof li{color:#cfcfcf}
+.btn:hover{background:#fff;color:#0a0a0a}
+.btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.btn.ghost:hover{background:#fff;color:#0a0a0a}
+.controls button{border-color:#fff;color:#fff}
+.paper{background:#0a0a0a;color:#fff}
+.filters{border-bottom-color:#fff}
+.filters [aria-pressed=true]{color:#fff}
+#more{border-color:#fff;color:#fff}
+.card{background:transparent;color:#fff}
+#studio{border-bottom-color:rgba(255,255,255,.25)}
+#process ol{border-top-color:#fff}
+#faq{background:#0a0a0a}
+#faq.inview{background:#111}
+input,select,textarea{background:#111;color:#fff;border-color:rgba(255,255,255,.55)}
+input::placeholder,textarea::placeholder{color:#888}
+input:focus,select:focus,textarea:focus{outline-color:var(--brand);border-color:var(--brand)}
+dialog{background:#0a0a0a;color:#fff}
+dialog .row{border-bottom-color:rgba(255,255,255,.25)}
+.scroll-cue i{background:#fff}
+.stats{border-top-color:#fff}
+.rail .btn:hover{background:#fff;color:#0a0a0a}
+#review .tag,#review p{color:#0a0a0a}
+@media(max-width:900px){nav{background:#0a0a0a;color:#fff;border-bottom-color:#fff}}
+/* fix1: sliced PERSPECTIVE strip was rule overlapping review heading */
+#review .rule{display:none}
+#review h2{line-height:1.04;padding-bottom:.08em}
+/* fix2: form field alignment, esp. SERVICE select */
+#brief label{align-content:start}
+#brief input,#brief select{height:52px;min-height:52px}
+#brief select{appearance:none;-webkit-appearance:none;padding-right:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23c6f542' stroke-width='2.4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+#brief textarea{min-height:52px}
+/* fix3: reduce gap before footer */
+#contact{padding-bottom:56px}
+footer{padding-top:56px}
 </style>
 <body id=home><div id=progress aria-hidden=true></div><div id=cursorDot aria-hidden=true></div><div id=cursorRing aria-hidden=true></div><div id=preloader aria-hidden=true><div class=pre-word><span style="--i:0">G</span><span style="--i:1">R</span><span style="--i:2">I</span><span style="--i:3">D</span><span style="--i:4">L</span><span style="--i:5">I</span><span style="--i:6">N</span><span style="--i:7">E</span></div><div class=pre-sub>CREATIVE · DHAKA</div><div class=pre-bar><i></i></div></div><div class=wipe aria-hidden=true></div><header><a class=brand href=#home><img src="gridline-mark.png" width=31 alt=""><span>GRIDLINE<small>CREATIVE</small></span></a><nav id=nav><a href=#work>Work</a><a href=#services>Services</a><a href=#studio>Studio</a><a href=#process>Process</a><a href=#faq>FAQ</a><a href=#review>Free review</a></nav><a class=btn href=#contact>Start a project <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3H13V13"/></svg></a><button id=menu aria-controls=nav aria-expanded=false>Menu</button></header>
 <main><section class=hero><div><div class="tag dot hero-in" style="--d:1.25s">Independent creative studio · Dhaka</div>
