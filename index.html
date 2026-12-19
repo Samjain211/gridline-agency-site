@@ -18,7 +18,7 @@
 <style><!--GRIDLINE-V2-ANIMATED-->
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:#fff;color:#0a0a0a;font:17px/1.55 "Helvetica Neue",Arial,sans-serif;--brand:#c6f542;--brand-ink:#4a6b00;--mut:#5c5c5c;--hair:rgba(0,0,0,.14);--pad:max(clamp(20px,4vw,56px),calc((100vw - 1440px)/2));overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#fff;color:#0a0a0a;font:17px/1.55 "Helvetica Neue",Arial,sans-serif;--brand:#c6f542;--brand-ink:#0a0a0a;--mut:#5c5c5c;--hair:rgba(0,0,0,.14);--pad:max(clamp(20px,4vw,56px),calc((100vw - 1440px)/2));overflow-x:clip;-webkit-font-smoothing:antialiased}
 img,video{max-width:100%}
 a,button{color:inherit;text-decoration:none;cursor:pointer}
 button,input,textarea,select{font:inherit;background:none;border:none;padding:0;color:inherit}
@@ -173,7 +173,7 @@ dialog>a{display:inline-flex;margin:0 24px 24px;font-weight:800;color:var(--bran
 #cursorDot,#cursorRing{position:fixed;top:0;left:0;pointer-events:none;z-index:70;border-radius:50%;opacity:0}
 #cursorDot{width:8px;height:8px;background:var(--brand)}
 #cursorRing{width:38px;height:38px;border:2px solid var(--brand);transition:width .25s,height .25s,opacity .3s,background .25s}
-#cursorRing.big{width:64px;height:64px;background:rgba(255,196,0,.18)}
+#cursorRing.big{width:64px;height:64px;background:rgba(198,245,66,.18)}
 @media(hover:none),(pointer:coarse){#cursorDot,#cursorRing{display:none}}
 /* preloader + yellow wipe */
 #preloader{position:fixed;inset:0;z-index:80;background:#0a0a0a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;animation:preExit .85s cubic-bezier(.76,0,.24,1) 1.55s forwards;pointer-events:none}
@@ -250,7 +250,7 @@ summary:after{transition:transform .45s cubic-bezier(.22,1,.36,1),background .3s
 summary:hover:after{background:var(--brand);border-color:var(--brand);color:#0a0a0a}
 details[open] summary:after{transform:translateY(-50%) rotate(180deg)}
 .btn{transition:background .25s,color .25s,box-shadow .35s,transform .22s cubic-bezier(.22,1,.36,1);will-change:transform}
-.btn:hover{box-shadow:8px 8px 0 rgba(255,196,0,.95)}
+.btn:hover{box-shadow:8px 8px 0 rgba(198,245,66,.95)}
 #review .btn:hover,header .btn:hover{box-shadow:6px 6px 0 rgba(0,0,0,.85)}
 .btn .arrow{transition:transform .35s cubic-bezier(.22,1,.36,1)}
 .btn:hover .arrow{transform:translate(3px,-3px)}
