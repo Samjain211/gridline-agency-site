@@ -49,8 +49,18 @@ header .btn{white-space:nowrap}
  .tile figcaption{font-size:8px;left:6px;bottom:6px;padding:3px 6px}
 }
 @media(prefers-reduced-motion:reduce){.tile img{animation:none}.hero-copy h1 .ch{opacity:1;transform:none;animation:none}}
+
+/* Our Services cards (approved original card design) */
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:38px}
+.scard{background:#161616;border:2px solid #3c3c3c;border-radius:24px;padding:34px 30px;min-height:250px;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.34,1.4,.4,1),border-color .35s}
+.scard:hover,.scard:focus-within{border-color:var(--l);transform:translateY(-8px)}
+.scard .num{color:var(--l);font:700 20px monospace;margin-bottom:34px}
+.scard h3{font-size:clamp(26px,2.6vw,38px);margin-bottom:14px}
+.scard p{color:#bebebe;font-size:18px}
+.scard .price{margin-top:auto;padding-top:34px;color:var(--l);font-weight:bold;font-size:22px}
+@media(max-width:800px){.sgrid{grid-template-columns:1fr}.scard{min-height:220px;padding:28px 24px}}
 </style>
-<body id=home><header><a class=brand href=#home><img src="gridline-mark.png" width=31 alt=""><span>GRIDLINE<small>CREATIVE</small></span></a><nav id=nav><a href=#motion>Motion</a><a href=#work>Work</a><a href=#services>Services</a><a href=#studio>Studio</a><a href=#process>Process</a></nav><a class=btn href=#contact>Start a project <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3H13V13"/></svg></a><button id=menu aria-controls=nav aria-expanded=false>Menu</button></header>
+<body id=home><header><a class=brand href=#home><img src="gridline-mark.png" width=31 alt=""><span>GRIDLINE<small>CREATIVE</small></span></a><nav id=nav><a href=#services>Services</a><a href=#motion>Motion</a><a href=#work>Work</a><a href=#studio>Studio</a><a href=#process>Process</a></nav><a class=btn href=#contact>Start a project <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3H13V13"/></svg></a><button id=menu aria-controls=nav aria-expanded=false>Menu</button></header>
 <main><section class=hero id=hero aria-label="Gridline Creative motion design collage">
 <div class=collage id=collage aria-hidden=true>
 <figure class=tile><video src="assets/portfolio/motion/yamaha.mp4" poster="assets/portfolio/motion/yamaha.jpg" autoplay muted loop playsinline preload=metadata></video><figcaption>Yamaha · agency work</figcaption></figure>
@@ -69,15 +79,19 @@ header .btn{white-space:nowrap}
 <div class=actions><a class=btn href=#motion>Watch motion work ↓</a><a href=#contact>Start a project ↗</a></div>
 </div>
 </section>
-<section id=motion><div class="tag dot">01 / Motion design</div><h2>Work that moves<em>.</em></h2>
+<section id=services><div class="tag dot" style="color:var(--l)">01 / Our services</div><h2>What we do.</h2>
+<div class=sgrid>
+<article class=scard><div class=num>01</div><h3>Motion &amp; Video</h3><p>Reels, ads, motion graphics</p><div class=price>from $100/video</div></article>
+<article class=scard><div class=num>02</div><h3>Branding &amp; Logo</h3><p>Identity, logo, brand kit</p><div class=price>from $150</div></article>
+<article class=scard><div class=num>03</div><h3>Social Media</h3><p>Monthly design + management</p><div class=price>from $200/month</div></article>
+<article class=scard><div class=num>04</div><h3>Website Design</h3><p>Design + development</p><div class=price>from $350</div></article>
+<article class=scard><div class=num>05</div><h3>UI/UX Design</h3><p>App &amp; web interfaces</p><div class=price>from $300</div></article>
+<article class=scard><div class=num>06</div><h3>AI Automation</h3><p>Chatbots, workflows</p><div class=price>from $250</div></article>
+</div></section>
+<section id=motion><div class="tag dot">02 / Motion design</div><h2>Work that moves<em>.</em></h2>
 <p style="margin-bottom:34px">Product films, app promos and social motion — hover or tap to play. Big-brand pieces are agency portfolio work.</p>
 <div class=mgrid id=mgrid></div></section>
-<section class=paper id=work><div class=tag>02 / Portfolio</div><h2>Selected work.</h2><div class=filters id=filters></div><div id=gallery class=grid></div><button id=more>Show all 21 projects <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2V14M3 9L8 14 13 9"/></svg></button></section>
-<section id=services><div class="tag dot">03 / Services</div><h2>What we do.</h2>
-<details><summary>Brand identity & design</summary><p>From a first logo to a complete visual identity, including packaging, brand guidelines and print collateral.</p></details>
-<details><summary>Advertising & strategy</summary><p>Audience research, campaign concepts, art direction and social content built around a single clear message.</p></details>
-<details open><summary>Motion & video editing — from $100/video</summary><p>Product motion, app promos, reels and brand films, including titles, sound and captions. See the motion work above.</p></details>
-<details><summary>Website design</summary><p>Responsive landing pages and business websites, from content planning and wireframes to design and developer handoff.</p></details></section>
+<section class=paper id=work><div class=tag>03 / Portfolio</div><h2>Selected work.</h2><div class=filters id=filters></div><div id=gallery class=grid></div><button id=more>Show all 21 projects <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2V14M3 9L8 14 13 9"/></svg></button></section>
 <section id=studio><div><div class="tag dot">04 / Studio</div><h2>Based in Dhaka.<br>Working globally.</h2><p>Led by Creative Director Sam Jain, Gridline brings graphic design and film editing together. We follow a brand from its first sketch to the packaging, ads and videos people see every day.</p></div>
 <div id=process><div class=tag>Our process</div><ol><li><h3>01 / Define the brief</h3><p>We agree on the audience, deliverables, budget and timeline.</p></li><li><h3>02 / Choose a direction</h3><p>You review the concept before production begins.</p></li><li><h3>03 / Refine and deliver</h3><p>We apply feedback and prepare files for each channel.</p></li></ol></div></section>
 <section class=paper><div class=tag>05 / FAQ</div><h2>Before we begin.</h2><details><summary>Can we work remotely?</summary><p>Yes. Tell us your time zone and preferred meeting hours so we can plan reviews together.</p></details><details><summary>How much will my project cost?</summary><p>Pricing depends on the scope, number of assets and deadline. Share a brief for a tailored estimate.</p></details><details><summary>What should I send?</summary><p>Start with a goal, a link to your brand and a target date. If you have examples or brand guidelines, include a link to those too.</p></details></section>
