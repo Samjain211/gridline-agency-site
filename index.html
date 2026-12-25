@@ -11,7 +11,7 @@
 .contact-actions a .arrow,.contact-actions a:hover{color:var(--l)}
 @container(max-width:460px){.contact-actions .btn{font-size:13px;padding:14px 12px}.contact-actions .actions{font-size:13px;gap:10px}}
 @container(max-width:335px){.contact-actions .actions{flex-direction:column;align-items:start;gap:0}}
-.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw}.mcard{text-align:left}.mcard .art{aspect-ratio:4/5;background:#111}.mcard video{width:100%;height:100%;object-fit:cover;display:block}.mcard .row{margin-top:12px;font-size:20px;letter-spacing:-.03em}.mcard small{font:12px monospace;color:#aaa}@media(max-width:800px){.mgrid{grid-template-columns:1fr 1fr}}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw}.mcard{text-align:left}.mcard .art{position:relative;aspect-ratio:4/5;background:#111}.mcard .art img,.mcard .art video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.mcard .art video{opacity:0;transition:opacity .25s}.mcard.playing .art video{opacity:1}.mcard .row{margin-top:12px;font-size:20px;letter-spacing:-.03em}.mcard small{font:12px monospace;color:#aaa}@media(max-width:800px){.mgrid{grid-template-columns:1fr 1fr}}
 
 /* Playful animated hero collage */
 header{position:sticky;top:0;z-index:50;background:#000;flex-wrap:nowrap}
@@ -22,6 +22,7 @@ header .btn{white-space:nowrap}
 .tile img,.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.34) saturate(.55);transition:filter .6s}
 .tile img{animation:kenburns 7s ease-in-out infinite alternate}
 .tile img.alt{opacity:0;transition:opacity 1.2s}
+.tile img.poster{animation:none}.tile video{opacity:0;transition:opacity .25s,filter .6s}.tile.playing video{opacity:1}
 .tile.swap img.alt{opacity:1}
 .tile figcaption{position:absolute;left:10px;bottom:8px;z-index:2;font:10px/1.3 monospace;letter-spacing:1px;text-transform:uppercase;color:#fff;background:#000a;padding:4px 8px;border-radius:20px}
 @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.14) translate(-1.5%,1.5%)}}
@@ -63,13 +64,13 @@ header .btn{white-space:nowrap}
 <body id=home><header><a class=brand href=#home><img src="gridline-mark.png" width=31 alt=""><span>GRIDLINE<small>CREATIVE</small></span></a><nav id=nav><a href=#services>Services</a><a href=#motion>Motion</a><a href=#work>Work</a><a href=#studio>Studio</a><a href=#process>Process</a></nav><a class=btn href=#contact>Start a project <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3H13V13"/></svg></a><button id=menu aria-controls=nav aria-expanded=false>Menu</button></header>
 <main><section class=hero id=hero aria-label="Gridline Creative motion design collage">
 <div class=collage id=collage aria-hidden=true>
-<figure class=tile><video src="assets/portfolio/motion/yamaha.mp4" poster="assets/portfolio/motion/yamaha.jpg" autoplay muted loop playsinline preload=metadata></video><figcaption>Yamaha · agency work</figcaption></figure>
+<figure class=tile><img class=poster alt="" width=480 height=600 fetchpriority=high decoding=async data-poster="assets/portfolio/motion/yamaha.jpg"><video data-src="assets/portfolio/motion/yamaha.mp4" muted loop playsinline preload=metadata></video><figcaption>Yamaha · agency work</figcaption></figure>
 <figure class=tile><img src="assets/portfolio/graphic/automotive-energy-campaign.jpg" alt=""><img class=alt src="assets/portfolio/graphic/tecno-mobile-campaign.png" alt=""><figcaption>JAECOO · agency work</figcaption></figure>
-<figure class=tile><video src="assets/portfolio/motion/burgerking.mp4" poster="assets/portfolio/motion/burgerking.jpg" autoplay muted loop playsinline preload=metadata></video><figcaption>Burger King · agency work</figcaption></figure>
+<figure class=tile><img class=poster alt="" width=480 height=600 fetchpriority=high decoding=async data-poster="assets/portfolio/motion/burgerking.jpg"><video data-src="assets/portfolio/motion/burgerking.mp4" muted loop playsinline preload=metadata></video><figcaption>Burger King · agency work</figcaption></figure>
 <figure class=tile><img src="assets/portfolio/graphic/grillers-burger-campaign.png" alt=""><img class=alt src="assets/portfolio/graphic/cheesy-madness-campaign.png" alt=""><figcaption>Grillers campaign</figcaption></figure>
-<figure class=tile><video src="assets/portfolio/motion/beauty.mp4" poster="assets/portfolio/motion/beauty.jpg" autoplay muted loop playsinline preload=metadata></video><figcaption>Beauty Editor promo</figcaption></figure>
+<figure class=tile><img class=poster alt="" width=480 height=600 fetchpriority=high decoding=async data-poster="assets/portfolio/motion/beauty.jpg"><video data-src="assets/portfolio/motion/beauty.mp4" muted loop playsinline preload=metadata></video><figcaption>Beauty Editor promo</figcaption></figure>
 <figure class=tile><img src="assets/portfolio/graphic/ohja-product-launch.jpg" alt=""><img class=alt src="assets/portfolio/graphic/diloom-brand-bag.jpg" alt=""><figcaption>OHJA launch</figcaption></figure>
-<figure class=tile><video src="assets/portfolio/motion/sprite.mp4" poster="assets/portfolio/motion/sprite.jpg" autoplay muted loop playsinline preload=metadata></video><figcaption>Sprite · agency work</figcaption></figure>
+<figure class=tile><img class=poster alt="" width=480 height=600 fetchpriority=high decoding=async data-poster="assets/portfolio/motion/sprite.jpg"><video data-src="assets/portfolio/motion/sprite.mp4" muted loop playsinline preload=metadata></video><figcaption>Sprite · agency work</figcaption></figure>
 <figure class=tile><img src="assets/portfolio/graphic/archiconnect-identity.jpg" alt=""><img class=alt src="assets/portfolio/graphic/coffee-cup-launch.jpg" alt=""><figcaption>Archiconnect identity</figcaption></figure>
 </div>
 <div class=hero-shade></div>
@@ -237,17 +238,71 @@ const motionWork=[
 ["retouch","Retouch AI · Preview","App feature motion"],
 ["funmotion","Altitude Arena · Rooftop turf","Location campaign motion"],
 ["brandexp","AI Retouch · Brand experience","Brand motion film"]];
-for(const [f,t,sub] of motionWork){
- const b=document.createElement('button');b.className='mcard';
- b.innerHTML='<span class="art"><video src="assets/portfolio/motion/'+f+'.mp4" poster="assets/portfolio/motion/'+f+'.jpg" muted loop playsinline preload="metadata" aria-label="'+t+'"></video></span><span class="row">'+t+'</span><br><small>'+sub+' · preview loop</small>';
- const v=b.querySelector('video');
- b.onmouseenter=()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(()=>{})};
- b.onmouseleave=()=>{v.pause();v.muted=true};
- b.onclick=()=>{v.muted=true;if(v.paused)v.play().catch(()=>{});else v.pause()};
- mgrid.append(b);
+// Media in this repo may be real binary (preview) or base64 text (GitHub
+// snapshot pushes are UTF-8 only, so .jpg/.mp4 there are base64 text files
+// a browser cannot render or play directly). Detect and normalise both.
+// Same loader as motion.html (See More), shared by home cards + hero tiles.
+function b64ToBlob(text,type){
+ const bin=atob(text.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+ for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+ return new Blob([bytes],{type});
 }
-new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&innerWidth<801)v.play().catch(()=>{});else if(!e.isIntersecting){v.pause();v.muted=true}}),{threshold:.4}).observe(mgrid);
-document.querySelectorAll('#mgrid video').forEach(v=>new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&innerWidth<801)v.play().catch(()=>{});else if(!e.isIntersecting){v.pause();v.muted=true}}),{threshold:.5}).observe(v));
+const mediaCache={};
+function mediaURL(url,type){
+ if(!mediaCache[url])mediaCache[url]=(async()=>{
+  const res=await fetch(url);if(!res.ok)throw new Error(res.status+' '+url);
+  const buf=await res.arrayBuffer();const head=new Uint8Array(buf.slice(0,4));
+  const isText=head[0]===0x2f||head[0]===0x41; // '/' of /9j/ jpeg b64, 'A' of AAAA mp4 b64
+  if(isText)return URL.createObjectURL(b64ToBlob(new TextDecoder().decode(buf),type));
+  return URL.createObjectURL(new Blob([buf],{type}));
+ })();
+ return mediaCache[url];
+}
+const motionReduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Wire one poster-img + video pair: poster shows immediately, video fades
+// in over it once playing. Returns {loadPoster,ensureVideo,play,pause}.
+function wireMotion(img,v,poster,src,host){
+ v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.setAttribute('playsinline','');
+ let posterDone=false;
+ function loadPoster(){if(posterDone)return;posterDone=true;mediaURL(poster,'image/jpeg').then(u=>{img.src=u}).catch(()=>{img.src=poster})}
+ let loadPromise=null;
+ function ensureVideo(){
+  if(v.src)return Promise.resolve();
+  if(!loadPromise)loadPromise=mediaURL(src,'video/mp4').then(u=>{v.src=u;v.load()}).catch(()=>{v.src=src;v.load()});
+  return loadPromise;
+ }
+ function play(){v.muted=true;return ensureVideo().then(()=>v.play()).catch(()=>{})}
+ function pause(){v.pause()}
+ v.addEventListener('playing',()=>host.classList.add('playing'));
+ v.addEventListener('pause',()=>host.classList.remove('playing'));
+ return{loadPoster,ensureVideo,play,pause};
+}
+motionWork.forEach(([f,t,sub],i)=>{
+ const b=document.createElement('button');b.className='mcard';
+ b.setAttribute('aria-label',t+' — tap to play or pause');
+ const poster='assets/portfolio/motion/'+f+'.jpg',src='assets/portfolio/motion/'+f+'.mp4';
+ b.innerHTML='<span class="art"><img alt="" width="480" height="600" '+(i<4?'fetchpriority="high"':'loading="lazy"')+' decoding="async"><video muted loop playsinline preload="metadata" aria-label="'+t+'"></video></span><span class="row">'+t+'</span><br><small>'+sub+' · preview loop</small>';
+ const v=b.querySelector('video');
+ const ctl=wireMotion(b.querySelector('img'),v,poster,src,b);
+ if(i<4)ctl.loadPoster();
+ b.addEventListener('click',()=>{if(v.paused)ctl.play();else ctl.pause()});
+ b.addEventListener('mouseenter',()=>{if(!motionReduce&&innerWidth>800)ctl.play()});
+ b.addEventListener('mouseleave',()=>{if(innerWidth>800)ctl.pause()});
+ mgrid.append(b);
+ new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){ctl.loadPoster();ctl.ensureVideo();if(!motionReduce&&innerWidth<801)ctl.play()}
+  else ctl.pause();
+ }),{threshold:.35,rootMargin:'120px 0px'}).observe(b);
+});
+// Hero collage video tiles: same poster layer + loader, autoplay via the
+// collage script below (it calls v._play/v._pause when hero is visible).
+document.querySelectorAll('#collage .tile video').forEach(v=>{
+ const tile=v.closest('.tile'),img=tile.querySelector('img.poster');
+ const ctl=wireMotion(img,v,img.dataset.poster,v.dataset.src,tile);
+ ctl.loadPoster();
+ v._play=()=>{ctl.ensureVideo();ctl.play()};
+ v._pause=()=>ctl.pause();
+});
 
 /* Playful collage: tiles change position + scale in a loop */
 (function(){
@@ -274,7 +329,7 @@ document.querySelectorAll('#mgrid video').forEach(v=>new IntersectionObserver(es
    // photo tiles crossfade-swap alternately
    tiles.forEach((t,i)=>{if(t.querySelector('img.alt')&&(step+i)%2===0)t.classList.toggle('swap')});
  }
- function playVideos(on){tiles.forEach(t=>{const v=t.querySelector('video');if(!v)return;if(on&&visible&&!document.hidden)v.play().catch(()=>{});else v.pause()})}
+ function playVideos(on){tiles.forEach(t=>{const v=t.querySelector('video');if(!v)return;if(on&&visible&&!document.hidden){if(v._play)v._play();else v.play().catch(()=>{})}else if(v._pause)v._pause();else v.pause()})}
  apply();playVideos(!reduce);
  if(!reduce){
    timer=setInterval(()=>{if(!visible||document.hidden)return;step++;apply()},4200);
