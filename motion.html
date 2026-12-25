@@ -1,22 +1,27 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>More motion work — Gridline Creative</title>
 <style>
-:root{--l:#C6F542}*{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font-family:Inter,system-ui,sans-serif}
-header{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;border-bottom:1px solid #222}
+:root{--l:#C6F542}*{box-sizing:border-box}html,body{overflow-x:hidden}body{margin:0;background:#000;color:#fff;font-family:Inter,system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 5vw;border-bottom:1px solid #222}
 a{color:inherit;text-decoration:none}.brand{font-weight:800;letter-spacing:.04em}.brand small{display:block;color:var(--l);font-size:10px;letter-spacing:3px}
-.back{border:1px solid var(--l);color:var(--l);padding:10px 18px;border-radius:999px;font-weight:700}
-main{padding:48px 5vw 80px}h1{font-size:clamp(40px,7vw,84px);margin:10px 0}h1 em{color:var(--l);font-style:normal}
-.tag{color:var(--l);font:700 14px monospace;letter-spacing:2px}p{color:#bbb;max-width:640px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;margin-top:36px}
-.mcard{background:none;border:0;color:#fff;text-align:left;padding:0;cursor:pointer;font:inherit}
-.art{display:block;aspect-ratio:4/5;background:#111;overflow:hidden;border-radius:14px}
-video{width:100%;height:100%;object-fit:cover;display:block}
-.row{display:block;margin-top:12px;font-size:20px;letter-spacing:-.03em}small{font:12px monospace;color:#aaa}
-.mcard:hover .art{outline:2px solid var(--l)}
-@media(max-width:800px){.grid{grid-template-columns:1fr 1fr;gap:14px}.row{font-size:16px}}
+.back{border:1px solid var(--l);color:var(--l);padding:10px 18px;border-radius:999px;font-weight:700;white-space:nowrap}
+main{padding:48px 5vw 80px}h1{font-size:clamp(40px,7vw,84px);margin:10px 0;line-height:1.02}h1 em{color:var(--l);font-style:normal}
+.tag{color:var(--l);font:700 14px monospace;letter-spacing:2px}p{color:#bbb;max-width:640px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 2vw;margin-top:36px;align-items:start}
+.mcard{color:#fff;cursor:pointer;min-width:0}
+.art{position:relative;display:block;aspect-ratio:4/5;background:#111;overflow:hidden;border-radius:14px}
+.art img,.art video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.art video{opacity:0;transition:opacity .25s}
+.mcard.playing .art video{opacity:1}
+.badge{position:absolute;left:10px;bottom:10px;z-index:2;background:rgba(0,0,0,.65);color:var(--l);font:700 11px monospace;letter-spacing:1px;padding:5px 9px;border-radius:999px}
+.mcard.playing .badge{display:none}
+.row{display:block;margin-top:12px;font-size:19px;line-height:1.25;letter-spacing:-.02em;overflow-wrap:break-word}
+.sub{display:block;margin-top:5px;font:12px/1.5 monospace;color:#aaa;overflow-wrap:break-word}
+.mcard:hover .art,.mcard:focus-visible .art{outline:2px solid var(--l)}
+@media(max-width:800px){.grid{grid-template-columns:1fr 1fr;gap:26px 14px}.row{font-size:16px}main{padding-top:36px}}
 </style>
 <body><header><a class=brand href="index.html">GRIDLINE<small>CREATIVE</small></a><a class=back href="index.html#motion">← Back to home</a></header>
 <main><div class=tag>MOTION PORTFOLIO</div><h1>More work that moves<em>.</em></h1>
-<p>More motion pieces beyond the home selection — hover or tap to play. Big-brand pieces are agency portfolio work.</p>
+<p>More motion pieces beyond the home selection — tap a card to play or pause. Big-brand pieces are agency portfolio work.</p>
 <div class=grid id=grid></div></main>
 <script>
 const work=[
@@ -32,14 +37,54 @@ const work=[
 ["krispy","Krispy Krust · Campaign","Food campaign motion · agency work"],
 ["cilantro","Cilantro · Locations","Restaurant location motion · agency work"],
 ["complex","Lead Gravity · Motion identity","Motion design showcase · agency work"]];
-for(const [f,t,sub] of work){
- const b=document.createElement('button');b.className='mcard';
- b.innerHTML='<span class="art"><video src="assets/portfolio/motion-extra/'+f+'.mp4" poster="assets/portfolio/motion-extra/'+f+'.jpg" muted loop playsinline preload="metadata" aria-label="'+t+'"></video></span><span class="row">'+t+'</span><small>'+sub+' · preview loop</small>';
- const v=b.querySelector('video');
- b.onmouseenter=()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(()=>{})};
- b.onmouseleave=()=>v.pause();
- b.onclick=()=>{v.muted=true;if(v.paused)v.play().catch(()=>{});else v.pause()};
- grid.append(b);
- new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&innerWidth<801)v.play().catch(()=>{});else if(!e.isIntersecting)v.pause()}),{threshold:.5}).observe(v);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Media in this repo may be real binary (preview) or base64 text (GitHub
+// snapshot pushes are UTF-8 only, so .jpg/.mp4 there are base64 text files
+// a browser cannot render or play directly). Detect and normalise both.
+function b64ToBlob(text,type){
+  const bin=atob(text.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return new Blob([bytes],{type});
 }
+async function mediaURL(url,type){
+  const res=await fetch(url);if(!res.ok)throw new Error(res.status+' '+url);
+  const buf=await res.arrayBuffer();const head=new Uint8Array(buf.slice(0,4));
+  const isText=head[0]===0x2f||head[0]===0x41; // '/' of /9j/ jpeg b64, 'A' of AAAA mp4 b64
+  if(isText)return URL.createObjectURL(b64ToBlob(new TextDecoder().decode(buf),type));
+  return URL.createObjectURL(new Blob([buf],{type}));
+}
+const grid=document.getElementById('grid');
+work.forEach(([f,t,sub],i)=>{
+  const card=document.createElement('article');
+  card.className='mcard';card.tabIndex=0;card.setAttribute('role','button');
+  card.setAttribute('aria-label',t+' — tap to play or pause');
+  const poster='assets/portfolio/motion-extra/'+f+'.jpg';
+  const src='assets/portfolio/motion-extra/'+f+'.mp4';
+  card.innerHTML='<span class="art"><img alt="" width="480" height="600" '+(i<4?'fetchpriority="high"':'loading="lazy"')+' decoding="async"><video muted loop playsinline preload="metadata" aria-label="'+t+'"></video><span class="badge">▶ PLAY</span></span><span class="row">'+t+'</span><span class="sub">'+sub+' · preview loop</span>';
+  const img=card.querySelector('img'),v=card.querySelector('video');
+  v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.setAttribute('playsinline','');
+  // Poster as a real <img> (not video poster): shows immediately, no play needed.
+  let posterDone=false;
+  function loadPoster(){if(posterDone)return;posterDone=true;mediaURL(poster,'image/jpeg').then(u=>{img.src=u}).catch(()=>{img.src=poster})}
+  if(i<4)loadPoster();
+  let loadPromise=null;
+  function ensureVideo(){
+    if(v.src)return Promise.resolve();
+    if(!loadPromise)loadPromise=mediaURL(src,'video/mp4').then(u=>{v.src=u;v.load()}).catch(()=>{v.src=src;v.load()});
+    return loadPromise;
+  }
+  function play(){v.muted=true;return ensureVideo().then(()=>v.play()).catch(()=>{})}
+  function pause(){v.pause()}
+  v.addEventListener('playing',()=>card.classList.add('playing'));
+  v.addEventListener('pause',()=>card.classList.remove('playing'));
+  card.addEventListener('click',()=>{if(v.paused)play();else pause()});
+  card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(v.paused)play();else pause()}});
+  card.addEventListener('mouseenter',()=>{if(!reduce&&innerWidth>800)play()});
+  card.addEventListener('mouseleave',()=>{if(innerWidth>800)pause()});
+  grid.append(card);
+  new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){loadPoster();ensureVideo();if(!reduce&&innerWidth<801)play()}
+    else pause();
+  }),{threshold:.35,rootMargin:'120px 0px'}).observe(card);
+});
 </script></body></html>
