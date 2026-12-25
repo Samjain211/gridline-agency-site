@@ -348,6 +348,26 @@ const notes={
 4:['OHJA','How do you introduce a new range without showing everything?','A single pack and a wide desert horizon set up the launch. The follow-up visual brings the products together.',5],
 1:['JAECOO J7','How can an energy message feel tangible?','The mountain road gives the SUV a sense of distance and scale. A low camera angle keeps the vehicle dominant while the sky leaves space for the headline.'],
 3:['Archiconnect','How does an architectural identity carry across print and film?','The angular monogram and blue stationery establish the identity in print. In the Academy edit, typography and pacing introduce a learning platform for the same field.',18]};
+// Selected Work media element: photo -> <img> (visible immediately, blob
+// fallback if the file is base64 text on the GitHub branch), motion ->
+// muted looping <video> with poster, loaded via the dual-mode loader.
+function media(i){
+ const src=projects[i][0],alt=projects[i][3];
+ if(src.endsWith('.mp4')){
+  const v=document.createElement('video');
+  v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;
+  v.setAttribute('muted','');v.setAttribute('playsinline','');
+  v.preload='metadata';v.poster=src.replace('.mp4','-poster.svg');
+  v.setAttribute('aria-label',alt);
+  mediaURL(src,'video/mp4').then(u=>{v.src=u}).catch(()=>{v.src=src});
+  return v;
+ }
+ const img=document.createElement('img');
+ img.alt=alt;img.decoding='async';img.loading='lazy';
+ img.onerror=()=>{img.onerror=null;mediaURL(src,src.endsWith('.png')?'image/png':'image/jpeg').then(u=>{img.src=u}).catch(()=>{})};
+ img.src=src;
+ return img;
+}
 function openWork(i){
  const n=notes[i];titleText.textContent=projects[i][1];detail.replaceChildren(media(i,true));
  if(n){const h=document.createElement('h3'),p=document.createElement('p');h.textContent=n[1];p.textContent=n[2];detail.append(h,p);if(n[3]!=null)detail.append(media(n[3],true))}
@@ -362,7 +382,7 @@ function render(cat='All',all=false){
  const b=document.createElement('button'),el=media(i);
  b.className='card';b.innerHTML='<span class="art"></span><span class="row">'+projects[i][1]+'<span><svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3H13V13"/></svg></span></span><small>'+projects[i][2]+(notes[i]?' / Case study':i>=18?' / Play film':'')+'</small>';
  b.firstChild.append(el);b.onclick=()=>openWork(i);gallery.append(b);
- if(i>=18){b.onmouseenter=()=>{if(!reduce.matches)el.play().catch(()=>{})};b.onmouseleave=()=>el.pause()}
+ if(i>=18){b.onmouseenter=()=>{if(!motionReduce)el.play().catch(()=>{})};b.onmouseleave=()=>el.pause()}
  }
 }
 for(const cat of ['All','Campaigns','Identity','Packaging','Motion']){
