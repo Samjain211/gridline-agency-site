@@ -90,7 +90,7 @@ header .btn{white-space:nowrap}
 </div></section>
 <section id=motion><div class="tag dot">02 / Motion design</div><h2>Work that moves<em>.</em></h2>
 <p style="margin-bottom:34px">Product films, app promos and social motion — hover or tap to play. Big-brand pieces are agency portfolio work.</p>
-<div class=mgrid id=mgrid></div></section>
+<div class=mgrid id=mgrid></div><p style="margin-top:36px"><a class=btn href="motion.html">See more motion work →</a></p></section>
 <section class=paper id=work><div class=tag>03 / Portfolio</div><h2>Selected work.</h2><div class=filters id=filters></div><div id=gallery class=grid></div><button id=more>Show all 21 projects <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2V14M3 9L8 14 13 9"/></svg></button></section>
 <section id=studio><div><div class="tag dot">04 / Studio</div><h2>Based in Dhaka.<br>Working globally.</h2><p>Led by Creative Director Sam Jain, Gridline brings graphic design and film editing together. We follow a brand from its first sketch to the packaging, ads and videos people see every day.</p></div>
 <div id=process><div class=tag>Our process</div><ol><li><h3>01 / Define the brief</h3><p>We agree on the audience, deliverables, budget and timeline.</p></li><li><h3>02 / Choose a direction</h3><p>You review the concept before production begins.</p></li><li><h3>03 / Refine and deliver</h3><p>We apply feedback and prepare files for each channel.</p></li></ol></div></section>
@@ -239,11 +239,11 @@ const motionWork=[
 ["brandexp","AI Retouch · Brand experience","Brand motion film"]];
 for(const [f,t,sub] of motionWork){
  const b=document.createElement('button');b.className='mcard';
- b.innerHTML='<span class="art"><video src="assets/portfolio/motion/'+f+'.mp4" poster="assets/portfolio/motion/'+f+'.jpg" muted loop playsinline preload="none" aria-label="'+t+'"></video></span><span class="row">'+t+'</span><br><small>'+sub+' · preview loop</small>';
+ b.innerHTML='<span class="art"><video src="assets/portfolio/motion/'+f+'.mp4" poster="assets/portfolio/motion/'+f+'.jpg" muted loop playsinline preload="metadata" aria-label="'+t+'"></video></span><span class="row">'+t+'</span><br><small>'+sub+' · preview loop</small>';
  const v=b.querySelector('video');
  b.onmouseenter=()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(()=>{})};
  b.onmouseleave=()=>{v.pause();v.muted=true};
- b.onclick=()=>{v.muted=!v.muted;v.controls=!v.muted;v.play().catch(()=>{})};
+ b.onclick=()=>{v.muted=true;if(v.paused)v.play().catch(()=>{});else v.pause()};
  mgrid.append(b);
 }
 new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&innerWidth<801)v.play().catch(()=>{});else if(!e.isIntersecting){v.pause();v.muted=true}}),{threshold:.4}).observe(mgrid);

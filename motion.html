@@ -1,0 +1,45 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>More motion work — Gridline Creative</title>
+<style>
+:root{--l:#C6F542}*{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font-family:Inter,system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;border-bottom:1px solid #222}
+a{color:inherit;text-decoration:none}.brand{font-weight:800;letter-spacing:.04em}.brand small{display:block;color:var(--l);font-size:10px;letter-spacing:3px}
+.back{border:1px solid var(--l);color:var(--l);padding:10px 18px;border-radius:999px;font-weight:700}
+main{padding:48px 5vw 80px}h1{font-size:clamp(40px,7vw,84px);margin:10px 0}h1 em{color:var(--l);font-style:normal}
+.tag{color:var(--l);font:700 14px monospace;letter-spacing:2px}p{color:#bbb;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;margin-top:36px}
+.mcard{background:none;border:0;color:#fff;text-align:left;padding:0;cursor:pointer;font:inherit}
+.art{display:block;aspect-ratio:4/5;background:#111;overflow:hidden;border-radius:14px}
+video{width:100%;height:100%;object-fit:cover;display:block}
+.row{display:block;margin-top:12px;font-size:20px;letter-spacing:-.03em}small{font:12px monospace;color:#aaa}
+.mcard:hover .art{outline:2px solid var(--l)}
+@media(max-width:800px){.grid{grid-template-columns:1fr 1fr;gap:14px}.row{font-size:16px}}
+</style>
+<body><header><a class=brand href="index.html">GRIDLINE<small>CREATIVE</small></a><a class=back href="index.html#motion">← Back to home</a></header>
+<main><div class=tag>MOTION PORTFOLIO</div><h1>More work that moves<em>.</em></h1>
+<p>More motion pieces beyond the home selection — hover or tap to play. Big-brand pieces are agency portfolio work.</p>
+<div class=grid id=grid></div></main>
+<script>
+const work=[
+["jvco","JVCO Electronics · Motion content","Electronics campaign motion · agency work"],
+["chilox","Chilox · Burger campaign","Food campaign motion · agency work"],
+["tastytibet","Tasty Tibet · Final film","Restaurant campaign motion · agency work"],
+["pitapan","Pita Pan · Campaign","Food campaign motion · agency work"],
+["lagoona","Lagoona · Booking motion","Hospitality campaign motion · agency work"],
+["lonestar","Lonestar · Chattogram","Restaurant campaign motion · agency work"],
+["dysin","Dysin · World Cup","Campaign motion · agency work"],
+["hercules","Hercules · Campaign","Campaign motion · agency work"],
+["foodland","Foodland · Campaign","Food retail motion · agency work"],
+["krispy","Krispy Krust · Campaign","Food campaign motion · agency work"],
+["cilantro","Cilantro · Locations","Restaurant location motion · agency work"],
+["complex","Lead Gravity · Motion identity","Motion design showcase · agency work"]];
+for(const [f,t,sub] of work){
+ const b=document.createElement('button');b.className='mcard';
+ b.innerHTML='<span class="art"><video src="assets/portfolio/motion-extra/'+f+'.mp4" poster="assets/portfolio/motion-extra/'+f+'.jpg" muted loop playsinline preload="metadata" aria-label="'+t+'"></video></span><span class="row">'+t+'</span><small>'+sub+' · preview loop</small>';
+ const v=b.querySelector('video');
+ b.onmouseenter=()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(()=>{})};
+ b.onmouseleave=()=>v.pause();
+ b.onclick=()=>{v.muted=true;if(v.paused)v.play().catch(()=>{});else v.pause()};
+ grid.append(b);
+ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&innerWidth<801)v.play().catch(()=>{});else if(!e.isIntersecting)v.pause()}),{threshold:.5}).observe(v);
+}
+</script></body></html>
