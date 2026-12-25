@@ -174,7 +174,7 @@ const motionWork=[
 ["brandexp","AI Retouch · Brand experience","Brand motion film"]];
 for(const [f,t,sub] of motionWork){
  const b=document.createElement('button');b.className='mcard';
- b.innerHTML='<span class="art"><video src="assets/portfolio/motion/'+f+'.mp4" poster="assets/portfolio/motion/'+f+'.jpg" muted loop playsinline preload="none" aria-label="'+t+'"></video></span><span class="row">'+t+'</span><br><small>'+sub+' · tap for sound</small>';
+ b.innerHTML='<span class="art"><video src="assets/portfolio/motion/'+f+'.mp4" poster="assets/portfolio/motion/'+f+'.jpg" muted loop playsinline preload="none" aria-label="'+t+'"></video></span><span class="row">'+t+'</span><br><small>'+sub+' · preview loop</small>';
  const v=b.querySelector('video');
  b.onmouseenter=()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(()=>{})};
  b.onmouseleave=()=>{v.pause();v.muted=true};
